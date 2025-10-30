@@ -1,4 +1,3 @@
--- SQL untuk membuat tabel users dan products (database: uts_praktikum)
 CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(100) UNIQUE NOT NULL,
