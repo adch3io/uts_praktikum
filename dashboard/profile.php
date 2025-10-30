@@ -9,7 +9,7 @@ require_once __DIR__ . '/../config/database.php';
 $userId = $_SESSION['user']['id'];
 $msg = '';
 
-// update profile (name/email)
+//update profil
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update_profile') {
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 }
 
-// change password
+//change password
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'change_pass') {
     $old = $_POST['old_password'] ?? '';
     $new = $_POST['new_password'] ?? '';
@@ -76,7 +76,6 @@ include __DIR__ . '/../includes/header.php';
   </form>
 
   <hr>
-  <!-- 🔘 Tombol Logout -->
   <form action="../public/logout.php" method="POST" class="text-end">
     <button type="submit" class="btn btn-danger">Logout</button>
   </form>
