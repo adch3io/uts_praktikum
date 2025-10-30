@@ -6,7 +6,7 @@ if (!isset($_SESSION['user'])) {
 }
 require_once __DIR__ . '/../config/database.php';
 
-// Handle create
+//ini untuk buat
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'create') {
     $name = $_POST['name'] ?? '';
     $desc = $_POST['description'] ?? '';
@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     exit;
 }
 
-// Handle update
+//ini untuk update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update') {
     $id = $_POST['id'] ?? 0;
     $name = $_POST['name'] ?? '';
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     exit;
 }
 
-// Handle delete
+// ini untuk hapus
 if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
     $stmt = $conn->prepare('DELETE FROM products WHERE id=?');
@@ -38,7 +38,6 @@ if (isset($_GET['delete'])) {
     exit;
 }
 
-// Read all
 $stmt = $conn->query('SELECT * FROM products ORDER BY id DESC');
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
